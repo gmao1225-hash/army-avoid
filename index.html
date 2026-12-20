@@ -252,19 +252,23 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 const SERVICE = 548;                               // 전역까지 남은 날
 const RATE = 8;                                    // 영상 보는 동안 1초에 줄어드는 날
 // 가까이 왔는데도 보면 더 빨리 줄어든다
-const MULT = { away: 1, steps: 2, passby: 2, palsteps: 2, door: 3, mid: 4, dark: 4, bdoor: 3, buddy: 3, ring: 2, nap: 6, wake: 6 };
+const MULT = { away: 1, steps: 2, passby: 2, uturn: 4, palsteps: 2, door: 3, mid: 4, dark: 4, bdoor: 3, buddy: 3, ring: 2, nap: 6, wake: 6 };
 // 단계마다 머무는 초
-const STAY = { steps: [2, 3], passby: [2, 3], palsteps: [2, 3], door: [.5, 1.1], mid: [.5, 1.2], behind: [.9, 1.8], dark: [.8, .8], bdoor: [.5, 1.1], buddy: [1.6, 2.6], ring: [3, 3], nap: [2, 3.5], wake: [.7, .7] };
+const STAY = { steps: [1.7, 2.7], passby: [1.7, 2.7], palsteps: [1.7, 2.7], uturn: [1, 1.5], door: [.45, .9], mid: [.45, .95], behind: [.9, 1.9], dark: [.7, .7], bdoor: [.45, .9], buddy: [1.4, 2.3], ring: [2.4, 2.4], nap: [1.6, 3.2], wake: [.65, .65] };
+const HARDEST = 900;                               // 이 점수에서 가장 빨라진다
+const pace = () => 1 - .35 * Math.min(score / HARDEST, 1);          // 다가오는 속도: 최대 35% 빨라진다
+const PACED = ['steps', 'passby', 'palsteps', 'uturn', 'door', 'bdoor', 'mid', 'dark', 'wake'];
 const ANSWER_BONUS = 15;                           // 전화를 받으면 줄어드는 날
 // 상황: [단계 순서, 나오는 비율, 등장하기 시작하는 점수]
 const PLANS = {
   real: [['steps', 'door', 'mid', 'behind'], 3.5, 0],
   pass: [['passby'], 3, 0],                                     // 복도를 그냥 지나간다
-  peek: [['steps', 'door'], 1.5, 60], half: [['steps', 'door', 'mid'], 1.5, 60], blackout: [['dark', 'behind'], 1.5, 60],
-  buddy: [['palsteps', 'bdoor', 'buddy'], 2, 90],                       // 후임이 놀러 온다: 같이 보면 3배
-  rush: [['steps', 'behind'], 2, 120],                         // 문 앞까지 와서 바로 덮친다: 발소리로만 알 수 있다
-  phone: [['ring', 'mid', 'behind'], 2, 150],                   // 전화를 안 받으면 행보관님이 온다
-  nap: [['steps', 'door', 'mid', 'behind', 'nap', 'wake', 'behind'], 2, 220],   // 등 뒤에서 존다: 6배, 깨기 전에 손 떼기
+  peek: [['steps', 'door'], 1.5, 40], half: [['steps', 'door', 'mid'], 1.5, 40], blackout: [['dark', 'behind'], 2, 40],
+  buddy: [['palsteps', 'bdoor', 'buddy'], 2, 70],                       // 후임이 놀러 온다: 같이 보면 3배
+  rush: [['steps', 'behind'], 2.5, 80],                        // 문 앞까지 와서 바로 덮친다: 발소리로만 알 수 있다
+  uturn: [['passby', 'uturn', 'behind'], 2.5, 130],             // 지나간 척하고 되돌아온다
+  phone: [['ring', 'mid', 'behind'], 2, 110],                   // 전화를 안 받으면 행보관님이 온다
+  nap: [['steps', 'door', 'mid', 'behind', 'nap', 'wake', 'behind'], 2, 180],   // 등 뒤에서 존다: 6배, 깨기 전에 손 떼기
 };
 
 // 발소리: 진행도 p(0~1)마다 [크기 0~1, 방향 -1 왼쪽 ~ 1 오른쪽].
@@ -273,6 +277,7 @@ const toward = p => [.15 + .75 * p, Math.min(0, -.8 + 1.6 * p)];
 const WALK = {
   steps: { gap: .42, word: '뚜벅', at: toward },
   passby: { gap: .42, word: '뚜벅', at: p => p < .5 ? toward(p) : [.15 + .75 * (1 - p), -.8 + 1.6 * p] },
+  uturn: { gap: .24, word: '뚜벅', at: p => [.2 + .75 * p, .8 - .8 * p] },   // 오른쪽에서 빠르게 돌아온다
   palsteps: { gap: .24, word: '타닥', at: toward },   // 후임은 가볍고 빠르다
   mid: { gap: .3, word: '뚜벅', at: () => [1, 0] },
 };
@@ -299,7 +304,7 @@ function planFor(n, r) {   // r 은 0~1 무작위 값
   return open.find(([, p]) => (r -= p[1]) < 0)[0];
 }
 console.assert(dayText(0) === 'D-548' && dayText(547.9) === 'D-1' && dayText(548) === '말뚝 +0일', '날짜 계산 오류');
-console.assert(planFor(59, .999) === 'pass' && planFor(60, 0) === 'real' && planFor(60, .999) === 'blackout' && planFor(1e6, .999) === 'nap', '패턴 계산 오류');
+console.assert(planFor(39, .999) === 'pass' && planFor(40, 0) === 'real' && planFor(40, .999) === 'blackout' && planFor(1e6, .999) === 'nap', '패턴 계산 오류');
 
 $('cells').innerHTML = NAMES.map((n, i) => `<path d="M38 ${424 + i * 19}h324" stroke="#b9c5bf"/><text x="48" y="${419 + i * 19}">${n}</text>` +
   ['주간', '야간', '비번', '휴가'].map((_, j, a) => `<text x="${122 + j * 60}" y="${419 + i * 19}">${a[(i * 3 + j) % 4]}</text>`).join('')).join('') +
@@ -359,12 +364,12 @@ function go(next, secs) {
   if (next === 'ring') buzz([80, 60, 80]);
   checkCaught();
 }
-// 오래 버틸수록 쉬는 시간이 짧아진다(최대 절반)
-const awayTime = () => rand(1.4, 3.2) * (1 - .5 * Math.min(score / SERVICE, 1));
+// 오래 버틸수록 쉬는 시간이 짧아진다(최대 55%)
+const awayTime = () => rand(1.1, 2.7) * (1 - .55 * Math.min(score / HARDEST, 1));
 function advance() {
   if (at === 'away') queue = [...PLANS[planFor(score, Math.random())][0]];
   else if (!queue.length) { if (at !== 'behind') say({ buddy: '[후임이 나간다]', passby: '[그냥 지나갔다]' }[at] || '[발소리가 멀어진다]'); go('away', awayTime()); return; }
-  const next = queue.shift(); go(next, rand(...STAY[next]));
+  const next = queue.shift(); go(next, rand(...STAY[next]) * (PACED.includes(next) ? pace() : 1));
 }
 function answer() {
   if (mode !== 'play' || at !== 'ring') return;
@@ -373,7 +378,7 @@ function answer() {
 function walk(dt) {
   const w = WALK[at];
   if (!w || (stepT -= dt) > 0) return;
-  stepT = w.gap;
+  stepT = w.gap * pace();
   const [near, pan] = w.at(1 - atT / stayed), el = document.createElement('span');
   SOUND.foot(near, pan, w.word === '타닥'); buzz(Math.round(8 + 30 * near));
   el.textContent = w.word; el.style.cssText = `font-size:${14 + 34 * near}px;left:${pan * Math.min(innerWidth, 520) * .4}px`;
@@ -401,7 +406,7 @@ function playerId() {
 }
 async function rpc(name, args) {
   const res = await fetch(`${BOARD.url}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: BOARD.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout(8000) });
-  if (!res.ok) throw new Error(`${name} ${res.status}`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || `${name} ${res.status}`);
   return res.json();
 }
 const place = text => { $('place').hidden = !text; $('place').textContent = text; };
@@ -415,7 +420,10 @@ async function sendBest() {
   const sending = best;
   place('순위 올리는 중…');
   try { const rank = await rpc('submit_score', { p_player: playerId(), p_name: name, p_score: sending }); save('army-sent', sending); place(`전체 ${rank}등`); }
-  catch { place('순위표에 연결하지 못했습니다. 다음 판에 다시 올립니다.'); }
+  catch (e) {
+    if (e.message !== 'bad_name') return place('순위표에 연결하지 못했습니다. 다음 판에 다시 올립니다.');
+    save('army-name', ''); $('join').hidden = false; place('쓸 수 없는 닉네임입니다. 다른 이름을 넣어 주세요.');
+  }
 }
 async function showRanks() {
   const list = $('list'), note = text => { const li = document.createElement('li'); li.textContent = text; list.replaceChildren(li); };
@@ -463,13 +471,13 @@ function draw() {
   $('best').textContent = best ? `최고 ${dayText(best)}` : '전역까지 남은 날';
   $('bar').style.transform = `scaleX(${Math.min(score / SERVICE, 1)})`;
   const m = MULT[at] || 1; $('mult').textContent = `×${m}`; $('mult').classList.toggle('on', holding && m > 1);
-  body.style.setProperty('--ref', 1 - .5 * wash);
+  body.style.setProperty('--ref', 1 - .65 * wash);
 }
 function frame(now) {
   const dt = Math.min(Math.max(now - last, 0) / 1000, .05); last = now;
   if (mode === 'play') {
     // 오래 볼수록 모니터 빛 때문에 창문 반사가 흐려진다. 손을 떼면 금방 돌아온다
-    wash = holding ? Math.min(1, wash + dt * .3) : Math.max(0, wash - dt * 2.5);
+    wash = holding ? Math.min(1, wash + dt * .45) : Math.max(0, wash - dt * 2.5);
     if (holding) {
       const before = score; score += dt * RATE * MULT[at];
       if (before < SERVICE && score >= SERVICE) say('전역입니다! 더 하면 말뚝입니다', 2.5);

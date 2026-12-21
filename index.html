@@ -81,7 +81,7 @@ body {
 /* ---------- 걸렸을 때 ---------- */
 #scare { position:fixed; z-index:3; inset:0; display:none; background:#000; overflow:hidden; }
 [data-mode=over] #scare { display:block; }
-#scare svg { position:absolute; left:50%; top:50%; height:max(112dvh,150vw); transform:translate(-50%,-50%); animation:lunge .2s cubic-bezier(.2,0,.1,1), rattle .07s .2s 9 alternate; }
+#scare svg { position:absolute; left:50%; top:50%; height:clamp(112dvh,150vw,118dvh); transform:translate(-50%,-50%); animation:lunge .2s cubic-bezier(.2,0,.1,1), rattle .07s .2s 9 alternate; }
 @keyframes lunge { from { transform:translate(-50%,-38%) scale(.12); } 80% { transform:translate(-50%,-50%) scale(1.18); } }
 @keyframes rattle { from { transform:translate(-51.5%,-49%) rotate(-1.2deg) scale(1.03); } to { transform:translate(-48.5%,-51%) rotate(1.2deg) scale(1.03); } }
 

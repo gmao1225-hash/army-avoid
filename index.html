@@ -78,6 +78,15 @@ body {
 [data-at=dark] #dark { display:block; }
 [data-at=dark] #reflect { opacity:0; }
 
+/* ---------- 2단계 불법 연등: 전역한 뒤의 생활관 ---------- */
+#night, [data-stage=night] #office { display:none; } [data-stage=night] #night { display:block; }
+#fog { opacity:var(--ref); }
+#shade, #broad, #torch { opacity:0; }
+#tvon { display:none; } .watch #tvon { display:block; } .watch #standby { display:none; }
+#tvbg { fill:hsl(var(--hue) 70% 40%); }
+[data-stage=night] #glow { fill:#6f8fb0; opacity:.07; }
+[data-stage=night].watch #glow { fill:hsl(var(--hue) 90% 65%); opacity:.45; }
+
 /* ---------- 걸렸을 때 ---------- */
 #scare { position:fixed; z-index:3; inset:0; display:none; background:#000; overflow:hidden; }
 [data-mode=over] #scare { display:block; }
@@ -132,11 +141,17 @@ h1 { font-family:"Apple Myungjo","AppleMyungjo","Nanum Myeongjo","Noto Serif KR"
     <radialGradient id="soft"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <mask id="softmask"><rect x="-500" y="0" width="1400" height="1200" fill="#000"/><ellipse cx="200" cy="500" rx="430" ry="400" fill="url(#soft)"/></mask>
     <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <radialGradient id="hall" gradientUnits="userSpaceOnUse" cx="200" cy="170" r="210"><stop stop-color="#7fa88e"/><stop offset="1" stop-color="#2f4a45"/></radialGradient>
+    <radialGradient id="beam"><stop stop-color="#fff6c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="steam" x2="0" y2="1"><stop stop-color="#a9c0c8" stop-opacity=".1"/><stop offset="1" stop-color="#a9c0c8" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="blanket" x2="0" y2="1"><stop stop-color="#38452f"/><stop offset="1" stop-color="#10150d"/></linearGradient>
+    <path id="figure" d="M-54 700Q-60 52-20 34L-18 20Q-34 8-34-18-34-58 0-58T34-18Q34 8 18 20L20 34Q60 52 54 700Z"/>
     <clipPath id="glass"><path d="M34 84h332v238H34z"/></clipPath>
     <clipPath id="screen"><path d="M38 366h324v226H38z"/></clipPath>
     <clipPath id="phonev"><path d="M134 366h132v226H134z"/></clipPath>
   </defs>
 
+  <g id="office">
   <path d="M-3000-2000h6400v2650h-6400z" fill="url(#wall)"/>
   <!-- 벽에 붙은 것들 (넓은 화면에서만 보인다) -->
   <g fill="#222e31"><path d="M-190 120h130v200h-130zM460 120h150v200H460z"/><path d="M-175 140h100v12h-100zM-175 166h80v8h-80zM-175 186h92v8h-92zM476 140h110v12H476zM476 166h84v8h-84zM476 186h100v8H476z" fill="#33444a"/></g>
@@ -190,6 +205,47 @@ h1 { font-family:"Apple Myungjo","AppleMyungjo","Nanum Myeongjo","Noto Serif KR"
     <path d="M98 684 106 656H154L162 684Z" fill="#20282b"/><path d="M94 652Q96 636 130 636T166 652L162 662H148L144 652H116L112 662H98Z" fill="#39464a"/><path d="M116 664h28M114 671h32M112 678h36" stroke="#7d8c8f" stroke-width="3" stroke-dasharray="6 3"/><circle id="lamp" cx="154" cy="678" r="3.5" fill="#4b585b"/></g>
   <path d="M-20 850Q10 770 92 742L124 770Q84 800 70 850ZM420 850Q390 770 308 742L276 770Q316 800 330 850Z" fill="url(#sleeve)"/>
   <g fill="#8a6148"><path d="M88 744Q100 718 128 716q22 0 24 14 1 10-12 14l-18 28zM312 744Q300 718 272 716q-22 0-24 14-1 10 12 14l18 28z"/><path d="M118 722l16-14M132 722l14-13M144 726l12-9M282 722l-16-14M268 722l-14-13M256 726l-12-9" stroke="#8a6148" stroke-width="9" stroke-linecap="round"/></g>
+
+  </g>
+
+  <!-- 2단계: 불 꺼진 생활관. 문은 등 뒤에 있어서 TV 위 창문에 그림자로만 비친다 -->
+  <g id="night">
+    <path d="M-3000-2000h6400v2650h-6400z" fill="#0b1118"/>
+    <path d="M-3000 640h6400v1600h-6400z" fill="#0e0f12"/><path d="M-3000 640h6400v4h-6400z" fill="#1c232b"/>
+    <!-- 관물대 (넓은 화면에서만 보인다) -->
+    <g fill="#141c25" stroke="#222d39" stroke-width="3"><path d="M-230 60h100v580h-100zM-130 60h100v580h-100zM430 60h100v580h-100zM530 60h100v580h-100z"/></g>
+    <path d="M20 70h360v266H20z" fill="#222c36"/><path d="M34 84h332v238H34z" fill="#05080c"/>
+    <g clip-path="url(#glass)">
+      <g id="fog">
+        <path d="M34 84h332v238H34z" fill="#101a20"/>
+        <!-- 복도 불빛이 들어오는 창과 문 -->
+        <g fill="url(#hall)"><path d="M24 122h112v104H24zM264 122h112v104H264z"/><path d="M152 104h96v240h-96z"/></g>
+        <path d="M80 122v104M320 122v104" stroke="#101a20" stroke-width="5"/>
+        <!-- 그림자: 계속 움직이므로 흐림 필터 대신 옅은 테두리를 겹쳐 번져 보이게 한다 -->
+        <g id="shade">
+          <g fill="#04070a" stroke="#04070a" stroke-linejoin="round">
+            <g opacity=".17" stroke-width="32"><use href="#figure"/></g><g opacity=".17" stroke-width="26"><use href="#figure"/></g><g opacity=".17" stroke-width="20"><use href="#figure"/></g><g opacity=".17" stroke-width="14"><use href="#figure"/></g><g opacity=".17" stroke-width="8"><use href="#figure"/></g><use href="#figure" stroke-width="2"/>
+            <g id="broad"><path d="M-88 700Q-94 44-26 30H26Q94 44 88 700Z" stroke-width="7" opacity=".9"/><path d="M-46-22Q0-50 46-22 0-10-46-22Z" stroke-width="6"/></g>
+          </g>
+          <g id="torch"><circle cx="44" cy="96" r="78" fill="url(#beam)"/><circle cx="44" cy="96" r="13" fill="#fffbe6"/></g>
+        </g>
+      </g>
+      <!-- 김 서린 유리 -->
+      <path d="M34 84h332v238H34z" fill="url(#steam)"/>
+      <path d="M72 150v64M118 238v52M236 128v40M300 196v88M342 120v52" stroke="#05080c" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+    </g>
+    <path d="M14 330h372v12H14z" fill="#2c3844"/>
+    <!-- TV -->
+    <path d="M120 614h160l14 30H106z" fill="#07090b"/><path d="M40 644h320v64H40z" fill="#1a1512"/><path d="M40 644h320v5H40z" fill="#2c231d"/><path d="M200 652v52" stroke="#0c0a08" stroke-width="3"/>
+    <rect x="16" y="356" width="368" height="260" rx="8" fill="#06080a" stroke="#27313a" stroke-width="2"/>
+    <path d="M30 370h340v224H30z" fill="#0a0e12"/><path d="M30 370h130L60 594H30z" fill="#fff" opacity=".025"/>
+    <circle id="standby" cx="200" cy="605" r="3" fill="#ff3b30"/>
+    <g id="tvon"><path id="tvbg" d="M30 370h340v224H30z"/><circle cx="200" cy="470" r="86" fill="#fff" opacity=".15"/><text id="tvemoji" x="200" y="502" font-size="92" text-anchor="middle"></text>
+      <path d="M30 554h340v40H30z" fill="#000" opacity=".55"/><text id="tvtitle" x="44" y="580" font-size="17" font-weight="800" fill="#fff"></text><text x="356" y="394" font-size="13" font-weight="800" fill="#fff" text-anchor="end">음소거</text><circle cx="200" cy="605" r="3" fill="#4be37a"/></g>
+    <!-- 이불 덮은 다리와 리모컨 -->
+    <path d="M-3000 900V760H-40Q40 690 128 704 176 712 200 742 224 712 272 704 360 690 440 760H3400V900Z" fill="url(#blanket)"/><path d="M96 716Q130 740 128 800M304 716Q270 740 272 800M200 742V800" stroke="#1a2117" stroke-width="4" fill="none"/>
+    <path d="M296 812 312 748Q316 728 336 732L366 742Q384 752 376 776L362 812Z" fill="#7a5540"/><rect x="306" y="696" width="24" height="70" rx="6" transform="rotate(-9 318 730)" fill="#15191d" stroke="#39464f" stroke-width="1.5"/><circle cx="315" cy="710" r="4" fill="#ff3b30"/><path d="M302 750q14-10 34 2" stroke="#7a5540" stroke-width="13" stroke-linecap="round" fill="none"/>
+  </g>
 
   <rect id="glow" x="-500" y="0" width="1400" height="1200" mask="url(#softmask)" style="mix-blend-mode:screen"/>
   <!-- 바로 뒤에 섰을 때 드리우는 그림자 -->
@@ -257,12 +313,14 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 const SERVICE = 548;                               // 전역까지 남은 날
 const RATE = 8;                                    // 영상 보는 동안 1초에 줄어드는 날
 // 가까이 왔는데도 보면 더 빨리 줄어든다
-const MULT = { away: 1, steps: 2, passby: 2, uturn: 4, palsteps: 2, door: 3, mid: 4, dark: 4, bdoor: 3, buddy: 3, ring: 2, nap: 6, wake: 6 };
+const MULT = { away: 1, steps: 2, passby: 2, uturn: 4, palsteps: 2, door: 3, mid: 4, dark: 4, bdoor: 3, buddy: 3, ring: 2, nap: 6, wake: 6, watch: 2, boss: 2, past: 2, follow: 4, peep: 3 };
 // 단계마다 머무는 초
-const STAY = { steps: [1.7, 2.7], passby: [1.7, 2.7], palsteps: [1.7, 2.7], uturn: [1, 1.5], door: [.45, .9], mid: [.45, .95], behind: [.9, 1.9], dark: [.7, .7], bdoor: [.45, .9], buddy: [1.4, 2.3], ring: [2.4, 2.4], nap: [1.6, 3.2], wake: [.65, .65] };
+const STAY = { steps: [1.7, 2.7], passby: [1.7, 2.7], palsteps: [1.7, 2.7], uturn: [1, 1.5], door: [.45, .9], mid: [.45, .95], behind: [.9, 1.9], dark: [.7, .7], bdoor: [.45, .9], buddy: [1.4, 2.3], ring: [2.4, 2.4], nap: [1.6, 3.2], wake: [.65, .65], watch: [2.6, 3.8], boss: [2.6, 3.8], past: [2.6, 3.8], peep: [1.4, 2.2], follow: [.95, 1.25] };
 const HARDEST = 900;                               // 이 점수에서 가장 빨라진다
-const pace = () => 1 - .35 * Math.min(score / HARDEST, 1);          // 다가오는 속도: 최대 35% 빨라진다
-const PACED = ['steps', 'passby', 'palsteps', 'uturn', 'door', 'bdoor', 'mid', 'dark', 'wake'];
+const NIGHT_FAST = .5;                             // 2단계에서 가장 빠를 때 걸리는 시간의 비율
+// 다가오는 속도: 1단계는 최대 35%, 2단계는 최대 50% 빨라진다
+const pace = () => score < SERVICE ? 1 - .35 * Math.min(score / HARDEST, 1) : .8 - (.8 - NIGHT_FAST) * Math.min((score - SERVICE) / 350, 1);
+const PACED = ['steps', 'passby', 'palsteps', 'uturn', 'door', 'bdoor', 'mid', 'dark', 'wake', 'watch', 'boss', 'past', 'follow'];
 const ANSWER_BONUS = 15;                           // 전화를 받으면 줄어드는 날
 // 상황: [단계 순서, 나오는 비율, 등장하기 시작하는 점수]
 const PLANS = {
@@ -275,6 +333,18 @@ const PLANS = {
   phone: [['ring', 'mid', 'behind'], 2, 110],                   // 전화를 안 받으면 행보관님이 온다
   nap: [['steps', 'door', 'mid', 'behind', 'nap', 'wake', 'behind'], 2, 180],   // 등 뒤에서 존다: 6배, 깨기 전에 손 떼기
 };
+// 2단계 불법 연등. 처음에는 셋 다 똑같고, 단서가 나온 뒤에야 불침번인지 행보관님인지 갈린다
+const NIGHT = {
+  sentry: [['watch', 'peep'], 3, 0],                            // 불침번: 걸리지 않는다. 계속 보면 3배
+  boss: [['boss', 'behind'], 3, 0],
+  past: [['past'], 1.5, SERVICE + 30],                          // 행보관님이 그냥 지나간다
+  dash: [['follow', 'behind'], 2, SERVICE + 40],                // 행보관님이 갑자기 들이닥친다
+  tail: [['watch', 'peep', 'follow', 'behind'], 1.5, SERVICE + 60],   // 불침번 바로 뒤에 행보관님이 따라온다
+};
+// 단서가 나오는 때(진행도). 갈수록 늦어지지만, 도착하기 CLUE초 전에는 꼭 나온다
+const CLUE = .6;
+const clueAt = (n, secs) => Math.min(.4 + .25 * Math.min((n - SERVICE) / 350, 1), 1 - CLUE / secs);
+console.assert([0, 100, 9999].every(n => STAY.boss.every(t => (1 - clueAt(SERVICE + n, t * NIGHT_FAST)) * t * NIGHT_FAST > CLUE - .001)), '단서 시간 오류');
 
 // 발소리: 진행도 p(0~1)마다 [크기 0~1, 방향 -1 왼쪽 ~ 1 오른쪽].
 // 앞 절반은 steps 와 passby 가 똑같다. 뒤 절반에서 커지면 오는 것, 작아지면 지나가는 것
@@ -285,6 +355,11 @@ const WALK = {
   uturn: { gap: .24, word: '뚜벅', at: p => [.2 + .75 * p, .8 - .8 * p] },   // 오른쪽에서 빠르게 돌아온다
   palsteps: { gap: .24, word: '타닥', at: toward },   // 후임은 가볍고 빠르다
   mid: { gap: .3, word: '뚜벅', at: () => [1, 0] },
+  // clue: 단서가 나온 뒤에 바뀌는 발소리
+  watch: { gap: .42, word: '저벅', at: toward, clue: { gap: .28, word: '자박' } },
+  boss: { gap: .42, word: '저벅', at: toward, clue: { gap: .56, word: '뚜벅' } },
+  past: { gap: .42, word: '저벅', at: p => p < .5 ? toward(p) : [.15 + .75 * (1 - p), -.8 + 1.6 * p], clue: { gap: .56, word: '뚜벅' } },
+  follow: { gap: .4, word: '뚜벅', at: p => [.45 + .5 * p, -.6 + .6 * p] },
 };
 console.assert(String(WALK.steps.at(.4)) === String(WALK.passby.at(.4)) && WALK.steps.at(.9)[0] > .8 && WALK.passby.at(.9)[0] < .3, '발소리 계산 오류');
 
@@ -293,23 +368,26 @@ console.assert(String(WALK.steps.at(.4)) === String(WALK.passby.at(.4)) && WALK.
 const BOARD = { url: 'https://eramjlqwzvjyblrutnro.supabase.co', key: 'sb_publishable_-6bBqu9h98JhOW-6W4fplw_bXCnoyLY' };
 
 const CLIPS = [['🐱', '사람 말하는 고양이', 340], ['🍗', '치킨 열 마리 먹방', 15], ['💃', '요즘 유행 챌린지', 200], ['🐶', '산책 거부하는 개', 95], ['🍜', '새벽 3시 라면', 280], ['⚽', '90분 극장골', 160], ['🎮', '1대5 역전승', 25], ['🧳', '전역자 첫날 브이로그', 110], ['🛏️', '민간인 낮잠 ASMR', 240], ['🚗', '전역하고 산 첫 차', 45]];
+const SHOWS = [['⚽', '새벽 축구 결승전', 140], ['🎤', '컴백 무대 재방송', 310], ['🍲', '심야 맛집 탐방', 25], ['🥊', '타이틀 매치 12라운드', 0], ['🦁', '동물의 세계', 45], ['🛒', '홈쇼핑 마감 임박', 280], ['🕵️', '추리극 마지막 회', 220], ['🏖️', '제주도 한 달 살기', 190]];
 const LINES = {
   door: ['[문이 열린다]'], bdoor: ['[문이 열린다]'], dark: ['[정전]'],
   behind: ['…야근이냐?', '…엑셀 잘하네', '[등 뒤에서 숨소리]', '…안 졸리냐?'],
   buddy: ['“오, 그거 뭡니까?”', '“같이 봐도 됩니까?”'], ring: ['[전화벨] 전화기를 누르세요'],
-  nap: ['[코 고는 소리]'], wake: ['[움찔]'],
+  nap: ['[코 고는 소리]'], wake: ['[움찔]'], peep: ['[불침번] “…그거 재밌습니까?”', '[불침번이 손전등을 비춘다]'],
 };
+const LINES_NIGHT = ['…안 자냐?', '…TV가 왜 따뜻하냐', '[등 뒤에서 숨소리]', '…자는 척하지 마라'];
+const CAUGHT_NIGHT = ['연등 신청했냐?', 'TV 꺼라', '리모컨 가져와', '다 기상', '재밌냐? 나는 안 재밌다'];
 const CAUGHT = ['재밌냐?', '나도 같이 보자', '그거 다음 편 나왔다', '휴가 반납하고 봐라', '내일 군장 싸라', '주말 당직 축하한다'];
 const NAMES = ['김일병', '이상병', '박병장', '최이병', '정일병', '강상병', '조병장', '윤일병', '장이병', '임상병'];
 
-const dayText = n => n < SERVICE ? `D-${SERVICE - Math.floor(n)}` : `말뚝 +${Math.floor(n) - SERVICE}일`;
-function planFor(n, r) {   // r 은 0~1 무작위 값
-  const open = Object.entries(PLANS).filter(([, p]) => n >= p[2]);
+const dayText = n => n < SERVICE ? `D-${SERVICE - Math.floor(n)}` : `연등 +${Math.floor(n) - SERVICE}일`;
+function planFor(n, r, plans = PLANS) {   // r 은 0~1 무작위 값
+  const open = Object.entries(plans).filter(([, p]) => n >= p[2]);
   r *= open.reduce((sum, [, p]) => sum + p[1], 0);
   return open.find(([, p]) => (r -= p[1]) < 0)[0];
 }
-console.assert(dayText(0) === 'D-548' && dayText(547.9) === 'D-1' && dayText(548) === '말뚝 +0일', '날짜 계산 오류');
-console.assert(planFor(39, .999) === 'pass' && planFor(40, 0) === 'real' && planFor(40, .999) === 'blackout' && planFor(1e6, .999) === 'nap', '패턴 계산 오류');
+console.assert(dayText(0) === 'D-548' && dayText(547.9) === 'D-1' && dayText(548) === '연등 +0일', '날짜 계산 오류');
+console.assert(planFor(39, .999) === 'pass' && planFor(40, 0) === 'real' && planFor(40, .999) === 'blackout' && planFor(1e6, .999) === 'nap' && planFor(SERVICE, .999, NIGHT) === 'boss' && planFor(1e6, .999, NIGHT) === 'tail', '패턴 계산 오류');
 
 $('cells').innerHTML = NAMES.map((n, i) => `<path d="M38 ${424 + i * 19}h324" stroke="#b9c5bf"/><text x="48" y="${419 + i * 19}">${n}</text>` +
   ['주간', '야간', '비번', '휴가'].map((_, j, a) => `<text x="${122 + j * 60}" y="${419 + i * 19}">${a[(i * 3 + j) % 4]}</text>`).join('')).join('') +
@@ -337,9 +415,10 @@ function tone(from, dur, { wait = 0, type = 'sine', vol = .1, to = from, pan = 0
 }
 const SOUND = {
   door: () => { tone(320, .5, { type: 'sawtooth', to: 190, vol: .05 }); tone(90, .12, { wait: .45, to: 50, vol: .4 }); },
-  foot: (near, pan, light) => {
-    tone(light ? 210 : 105, light ? .06 : .12, { to: light ? 90 : 45, type: 'triangle', vol: .08 + .55 * near * near, pan });
-    tone(light ? 2600 : 1500, .015, { type: 'square', vol: .004 + .05 * near * near, pan });
+  foot: (near, pan, word) => {   // [높이, 길이, 끝 높이, 딸깍 소리]
+    const [hz, dur, to, click] = { 타닥: [210, .06, 90, 2600], 자박: [210, .06, 90, 2600], 저벅: [150, .09, 65, 2000] }[word] || [105, .12, 45, 1500];
+    tone(hz, dur, { to, type: 'triangle', vol: .08 + .55 * near * near, pan });
+    tone(click, .015, { type: 'square', vol: .004 + .05 * near * near, pan });
   },
   behind: () => { tone(55, .9, { type: 'triangle', to: 48, vol: .4 }); tone(230, .7, { type: 'sawtooth', to: 160, vol: .025 }); },
   dark: () => { tone(900, .08, { type: 'square', to: 60, vol: .12 }); tone(60, .7, { to: 35, vol: .3 }); },
@@ -365,13 +444,15 @@ function buzz(ms) {
 // ---------- 게임 ----------
 let best = 0;
 try { best = Number(localStorage.getItem('army-office-best')) || 0; } catch {}
-let mode = 'ready', at = 'away', atT = 0, queue = [], holding = false, wash = 0, score = 0, last = 0, clipT = 0, heartT = 0, lineT = 0, stayed = 1, stepT = 0;
+let mode = 'ready', at = 'away', atT = 0, queue = [], holding = false, wash = 0, score = 0, last = 0, clipT = 0, heartT = 0, clue = 1, told = false, lockT = 0, lineT = 0, stayed = 1, stepT = 0;
 
+const isNight = () => score >= SERVICE;
 const setMode = m => { mode = body.dataset.mode = m; };
 const say = (text, secs = 1.4) => { $('line').textContent = text; lineT = secs; };
 function go(next, secs) {
   at = body.dataset.at = next; atT = secs; stayed = secs; stepT = 0; heartT = 0; SOUND[next]?.();
-  if (LINES[next]) say(pick(LINES[next]));
+  told = false; clue = WALK[next]?.clue ? clueAt(score, secs) : 0;
+  if (LINES[next]) say(pick(next === 'behind' && isNight() ? LINES_NIGHT : LINES[next]));
   if (next === 'door' || next === 'bdoor') buzz(30);
   if (next === 'ring') buzz([80, 60, 80]);
   checkCaught();
@@ -379,31 +460,59 @@ function go(next, secs) {
 // 오래 버틸수록 쉬는 시간이 짧아진다(최대 55%)
 const awayTime = () => rand(1.1, 2.7) * (1 - .55 * Math.min(score / HARDEST, 1));
 function advance() {
-  if (at === 'away') queue = [...PLANS[planFor(score, Math.random())][0]];
-  else if (!queue.length) { if (at !== 'behind') say({ buddy: '[후임이 나간다]', passby: '[그냥 지나갔다]' }[at] || '[발소리가 멀어진다]'); go('away', awayTime()); return; }
+  if (at === 'away') { const plans = isNight() ? NIGHT : PLANS; queue = [...plans[planFor(score, Math.random(), plans)][0]]; }
+  else if (!queue.length) { if (at !== 'behind') say({ buddy: '[후임이 나간다]', passby: '[그냥 지나갔다]', past: '[그냥 지나갔다]', peep: '[불침번이 돌아간다]' }[at] || '[발소리가 멀어진다]'); go('away', awayTime()); return; }
   const next = queue.shift(); go(next, rand(...STAY[next]) * (PACED.includes(next) ? pace() : 1));
 }
 function answer() {
   if (mode !== 'play' || at !== 'ring') return;
-  score += ANSWER_BONUS; queue = []; go('away', awayTime()); say(`“통신보안, 행정반입니다” −${ANSWER_BONUS}일`, 1.8);
+  if (addDays(ANSWER_BONUS)) return;
+  queue = []; go('away', awayTime()); say(`“통신보안, 행정반입니다” −${ANSWER_BONUS}일`, 1.8);
 }
 function walk(dt) {
-  const w = WALK[at];
-  if (!w || (stepT -= dt) > 0) return;
+  let w = WALK[at];
+  if (!w) return;
+  const p = 1 - atT / stayed;
+  if (w.clue && p >= clue) { if (!told) stepT = 0; told = true; w = { ...w, ...w.clue }; }   // 단서는 곧바로 한 걸음 들려준다
+  if ((stepT -= dt) > 0) return;
   stepT = w.gap * pace();
-  const [near, pan] = w.at(1 - atT / stayed), el = document.createElement('span');
-  SOUND.foot(near, pan, w.word === '타닥'); buzz(Math.round(8 + 30 * near));
+  const [near, pan] = w.at(p), el = document.createElement('span');
+  SOUND.foot(near, pan, w.word); buzz(Math.round(8 + 30 * near));
   el.textContent = w.word; el.style.cssText = `font-size:${14 + 34 * near}px;left:${pan * Math.min(innerWidth, 520) * .4}px`;
   el.onanimationend = () => el.remove(); $('walk').append(el);
 }
 function checkCaught() { if (mode === 'play' && at === 'behind' && holding) gameOver(); }
 
-function play() { setMode('play'); wash = 0; queue = []; say(''); go('away', rand(2, 3.2)); }
+// 전역하는 순간: 꿈이었다. 2단계 불법 연등으로 넘어간다
+function dream() {
+  release(); setMode('pause'); go('away', 2); say(''); setStage(); buzz([60, 80, 60]); lockT = performance.now() + 1200;
+  $('head').textContent = '꿈이었다'; $('go').textContent = '불법 연등 시작';
+  $('msg').textContent = '전역하는 꿈을 꿨습니다. 다시 생활관입니다.\n꾹 누르면 TV를 보고, 떼면 자는 척합니다.\n가벼운 발소리 ‘자박’은 불침번, 괜찮습니다.\n무거운 발소리 ‘뚜벅’은 행보관님입니다.';
+  draw();
+}
+function addDays(n) { const before = score; score += n; if (before >= SERVICE || score < SERVICE) return false; dream(); return true; }
+function setStage() {
+  body.dataset.stage = isNight() ? 'night' : 'day';
+  $('room').setAttribute('aria-label', isNight() ? '불 꺼진 생활관. 눈앞에 TV가 있고 그 위 흐린 창문에 등 뒤 그림자가 비친다' : '한밤의 행정반. 눈앞에 모니터가 있고 그 위 창문에 등 뒤가 비친다');
+}
+// 창문 그림자: 발소리와 같은 값으로 움직인다. 단서가 나온 뒤에만 어깨나 손전등이 보인다
+function shade() {
+  const w = WALK[at], here = at === 'peep' || at === 'behind', p = 1 - atT / stayed;
+  if (!w && !here) return $('shade').style.opacity = 0;
+  const [near, pan] = here ? [1.15, 0] : w.at(p), seen = here || !w.clue ? 1 : Math.max(0, Math.min((p - clue) * stayed / .25, 1));
+  const boss = at !== 'watch' && at !== 'peep', sway = Math.sin(performance.now() / 160);
+  $('shade').setAttribute('transform', `translate(${200 + pan * 150} ${148 + near * 26}) scale(${.3 + near * .85})`);
+  $('shade').style.opacity = Math.min(1, near * 1.8);
+  $('broad').style.opacity = boss ? seen : 0; $('torch').style.opacity = boss ? 0 : seen;
+  $('torch').setAttribute('transform', `translate(${sway * 14} ${sway * 5})`);
+}
+
+function play() { setMode('play'); setStage(); wash = 0; queue = []; say(''); go('away', rand(2, 3.2)); }
 function gameOver() {
   release(); setMode('over'); SOUND.scare(); buzz([200, 60, 400]); say('');
   const n = Math.floor(score), record = n > best;
   if (record) { best = n; try { localStorage.setItem('army-office-best', n); } catch {} }
-  $('head').textContent = `“${pick(CAUGHT)}”`;
+  $('head').textContent = `“${pick(isNight() ? CAUGHT_NIGHT : CAUGHT)}”`;
   $('msg').textContent = `${dayText(n)}에서 걸렸습니다.\n${record ? '최고 기록입니다!' : `최고 기록은 ${dayText(best)}`}`;
   $('go').textContent = '다시 하기'; draw(); sendBest();
 }
@@ -483,12 +592,13 @@ function pause() {
   $('head').textContent = '잠깐 멈춤'; $('msg').textContent = `${dayText(score)}부터 이어집니다.`; $('go').textContent = '이어서 하기';
 }
 function nextClip() {
-  const [emoji, title, hue] = pick(CLIPS);
-  clipT = 1.3; $('emoji').textContent = emoji; $('title').textContent = title; $('views').textContent = `조회수 ${Math.ceil(rand(2, 900))}만회`;
+  const [emoji, title, hue] = pick(isNight() ? SHOWS : CLIPS);
+  clipT = 1.3; $('emoji').textContent = $('tvemoji').textContent = emoji; $('title').textContent = $('tvtitle').textContent = title; $('views').textContent = `조회수 ${Math.ceil(rand(2, 900))}만회`;
   body.style.setProperty('--hue', hue); $('clip').classList.remove('on'); $('clip').getBoundingClientRect(); $('clip').classList.add('on'); SOUND.clip();
 }
 function press() {
   wakeAudio();
+  if (mode === 'pause' && performance.now() < lockT) return;   // 누르던 손가락이 새 단계 설명을 바로 넘기지 않게
   if (mode !== 'play') { if (mode !== 'pause') score = 0; $('join').hidden = true; place(''); play(); }
   if (holding) return;
   holding = true; body.classList.add('watch'); nextClip(); checkCaught();
@@ -497,10 +607,11 @@ function release() { holding = false; body.classList.remove('watch'); }
 
 function draw() {
   $('day').textContent = dayText(score);
-  $('best').textContent = best ? `최고 ${dayText(best)}` : '전역까지 남은 날';
+  $('best').textContent = best ? `최고 ${dayText(best)}` : isNight() ? '몰래 TV 본 날' : '전역까지 남은 날';
   $('bar').style.transform = `scaleX(${Math.min(score / SERVICE, 1)})`;
   const m = MULT[at] || 1; $('mult').textContent = `×${m}`; $('mult').classList.toggle('on', holding && m > 1);
   body.style.setProperty('--ref', 1 - .65 * wash);
+  if (isNight()) shade();
 }
 function frame(now) {
   const dt = Math.min(Math.max(now - last, 0) / 1000, .05); last = now;
@@ -508,8 +619,7 @@ function frame(now) {
     // 오래 볼수록 모니터 빛 때문에 창문 반사가 흐려진다. 손을 떼면 금방 돌아온다
     wash = holding ? Math.min(1, wash + dt * .45) : Math.max(0, wash - dt * 2.5);
     if (holding) {
-      const before = score; score += dt * RATE * MULT[at];
-      if (before < SERVICE && score >= SERVICE) say('전역입니다! 더 하면 말뚝입니다', 2.5);
+      if (addDays(dt * RATE * MULT[at])) return requestAnimationFrame(frame);
       if ((clipT -= dt) <= 0) nextClip();
     }
     if (['door', 'bdoor', 'mid', 'behind', 'dark', 'wake'].includes(at) && (heartT -= dt) <= 0) { heartT = at === 'door' ? .8 : .5; SOUND.heart(); }

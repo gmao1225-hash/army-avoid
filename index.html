@@ -69,7 +69,8 @@ body {
 #side { fill:hsl(var(--hue) 55% 16%); } #clipbg { fill:hsl(var(--hue) 75% 46%); }
 #clip.on { animation:swipe .2s ease-out; }
 @keyframes swipe { from { transform:translateY(236px); } }
-#emoji { transform-box:fill-box; transform-origin:50% 100%; animation:bob .5s ease-in-out infinite alternate; }
+/* 기준점은 좌표로 고정한다: 글자 크기 기준(fill-box)이면 아이폰에서 그림이 밀린다 */
+#emoji { transform-origin:200px 512px; animation:bob .5s ease-in-out infinite alternate; }
 @keyframes bob { from { transform:rotate(-7deg) scale(.94); } to { transform:rotate(7deg) scale(1.06); } }
 #loom { opacity:0; transform:translateX(120px); transition:transform .25s ease-out, opacity .25s; }
 [data-at=behind] #loom, [data-at=nap] #loom, [data-at=wake] #loom { opacity:.8; transform:none; }
@@ -80,7 +81,7 @@ body {
 /* ---------- 걸렸을 때 ---------- */
 #scare { position:fixed; z-index:3; inset:0; display:none; background:#000; overflow:hidden; }
 [data-mode=over] #scare { display:block; }
-#scare svg { position:absolute; left:50%; top:46%; height:max(112dvh,150vw); transform:translate(-50%,-50%); animation:lunge .2s cubic-bezier(.2,0,.1,1), rattle .07s .2s 9 alternate; }
+#scare svg { position:absolute; left:50%; top:50%; height:max(112dvh,150vw); transform:translate(-50%,-50%); animation:lunge .2s cubic-bezier(.2,0,.1,1), rattle .07s .2s 9 alternate; }
 @keyframes lunge { from { transform:translate(-50%,-38%) scale(.12); } 80% { transform:translate(-50%,-50%) scale(1.18); } }
 @keyframes rattle { from { transform:translate(-51.5%,-49%) rotate(-1.2deg) scale(1.03); } to { transform:translate(-48.5%,-51%) rotate(1.2deg) scale(1.03); } }
 
@@ -120,6 +121,8 @@ h1 { font-family:"Apple Myungjo","AppleMyungjo","Nanum Myeongjo","Noto Serif KR"
 
 <svg id="room" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="한밤의 행정반. 눈앞에 모니터가 있고 그 위 창문에 등 뒤가 비친다">
   <defs>
+    <!-- 육군 상사 계급장: 아래로 뾰족한 V 세 줄과 무궁화 받침 -->
+    <g id="rank"><path d="M-30-30 0-16 30-30M-30-19 0-5 30-19M-30-8 0 6 30-8" fill="none" stroke="#e0b040" stroke-width="6.5"/><g fill="#e0b040"><path d="M-29 3Q-34 9-28 14-32 20-25 24-26 31-15 31L-5 30-9 24Q-17 22-16 14-14 7-20 4-25 8-29 3ZM29 3Q34 9 28 14 32 20 25 24 26 31 15 31L5 30 9 24Q17 22 16 14 14 7 20 4 25 8 29 3Z"/><circle cy="16" r="4.6"/><circle cx="5.5" cy="20" r="4.6"/><circle cx="-5.5" cy="20" r="4.6"/><circle cx="3.5" cy="26" r="4.6"/><circle cx="-3.5" cy="26" r="4.6"/></g></g>
     <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#11191d"/><stop offset="1" stop-color="#1b2629"/></linearGradient>
     <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#4a3a2b"/><stop offset="1" stop-color="#17110c"/></linearGradient>
     <linearGradient id="back" x2="0" y2="1"><stop stop-color="#25363c"/><stop offset="1" stop-color="#0d1518"/></linearGradient>
@@ -151,7 +154,7 @@ h1 { font-family:"Apple Myungjo","AppleMyungjo","Nanum Myeongjo","Noto Serif KR"
         <path d="M-84 110Q-82 44-24 34V16H24V34Q82 44 84 110Z" fill="url(#cloth)"/><path d="M-24 34 0 56 24 34 14 28H-14Z" fill="#0c110a"/>
         <path d="M-32-32Q-35 8-18 22 0 34 18 22 35 8 32-32Z" fill="url(#skin)"/>
         <path d="M-17-2Q0 0 17-2 12 8 0 5-12 8-17-2Z" transform="translate(0 4)" fill="#0b0806"/><path d="M-8 17q8-4 16 0" fill="none" stroke="#1a0d08" stroke-width="2.5"/>
-        <path d="M-37-30Q-40-78 0-78T37-30Q0-44-37-30Z" fill="#2b3723"/><path d="M-43-26Q0-52 43-26 30-17 0-21T-43-26Z" fill="#060805"/>
+        <path d="M-37-30Q-40-78 0-78T37-30Q0-44-37-30Z" fill="#2b3723"/><path d="M-43-26Q0-52 43-26 30-17 0-21T-43-26Z" fill="#060805"/><use href="#rank" transform="translate(0 -63) scale(.33)"/>
         <g id="eyes"><ellipse cx="-12" cy="-9" rx="5.5" ry="3" fill="#fff3d6"/><ellipse cx="12" cy="-9" rx="5.5" ry="3" fill="#fff3d6"/><circle cx="-12" cy="-9" r="1.8"/><circle cx="12" cy="-9" r="1.8"/></g>
         <path id="shut" d="M-18-9q6 4 12 0M6-9q6 4 12 0" fill="none" stroke="#120906" stroke-width="2.5" stroke-linecap="round"/>
       </g>
@@ -225,7 +228,7 @@ h1 { font-family:"Apple Myungjo","AppleMyungjo","Nanum Myeongjo","Noto Serif KR"
     <path d="M-62 120Q-66 92 0 92T62 120Q68 206 0 210T-62 120Z" fill="#200303"/><path d="M-50 108Q0 92 50 108L46 124Q0 114-46 124Z" fill="#efe4c4"/><path d="M-40 190Q0 206 40 190L36 178Q0 190-36 178Z" fill="#d9cba6"/><path d="M-32 180Q0 138 32 180 0 194-32 180Z" fill="#8e1f22"/><path d="M-30 103v18M-15 99v18M0 98v18M15 99v18M30 103v18" stroke="#6b4a30" stroke-width="2"/>
     <path d="M0 70Q-34 58-78 96-40 108 0 92 40 108 78 96 34 58 0 70Z" fill="#0c0604"/>
     <path d="M-146-98Q-160-262 0-264T146-98Q0-146-146-98Z" fill="url(#f3)"/><path d="M-172-82Q-120-150 0-150T172-82Q120-66 0-92-120-66-172-82Z" fill="#070a05"/>
-    <path d="M-30-184 0-206 30-184M-30-162 0-184 30-162" fill="none" stroke="#e0b040" stroke-width="9"/>
+    <use href="#rank" transform="translate(0 -182) scale(.95)"/>
   </svg>
 </div>
 
